@@ -17,6 +17,13 @@ app.use((_req, res, next) => {
   next();
 });
 
+app.use('/assets', express.static(path.join(__dirname, 'assets'), {
+  maxAge: '7d',
+}));
+app.use('/assets', (_req, res) => {
+  res.status(404).end();
+});
+
 app.get('/google0ed1b303c00af3b4.html', (_req, res) => {
   res.sendFile(path.join(__dirname, 'google0ed1b303c00af3b4.html'));
 });
