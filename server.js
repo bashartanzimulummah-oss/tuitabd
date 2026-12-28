@@ -24,6 +24,14 @@ app.use('/assets', (_req, res) => {
   res.status(404).end();
 });
 
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain').sendFile(path.join(__dirname, 'robots.txt'));
+});
+
+app.get('/sitemap.xml', (_req, res) => {
+  res.type('application/xml').sendFile(path.join(__dirname, 'sitemap.xml'));
+});
+
 app.get('/google0ed1b303c00af3b4.html', (_req, res) => {
   res.sendFile(path.join(__dirname, 'google0ed1b303c00af3b4.html'));
 });
