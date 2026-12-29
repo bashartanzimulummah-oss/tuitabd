@@ -428,7 +428,7 @@
      and out with the photograph itself. Deliberately understated:
      small, muted, no border or accent dot competing with the photo. */
   .photo-caption{
-    position:absolute;left:calc(clamp(20px,4vw,48px) + 112px);bottom:2.5rem;z-index:3;
+    position:absolute;left:calc(clamp(20px,4vw,48px) + 170px);bottom:2.5rem;z-index:3;
     background:rgba(4,32,24,.32);
     color:rgba(255,253,244,.78);border-radius:999px;padding:.22rem .55rem;
     font-size:.68rem;font-weight:500;letter-spacing:.02em;line-height:1.35;
@@ -451,7 +451,7 @@
   @media (max-width:600px){
     .photo-dots{left:16px;bottom:.32rem}
     .photo-caption{
-      right:16px;bottom:1.1rem;max-width:calc(100% - 144px);
+      right:16px;bottom:1.1rem;max-width:calc(100% - 194px);
       font-size:clamp(.55rem,2.45vw,.6rem);letter-spacing:0;
       padding:.16rem .1rem;
       /* no pill on phones — just quiet text resting in the melt,
@@ -503,6 +503,8 @@
   .photo-slide.slide-boys::before{background-image:url("assets/images/hero-graduation-800.webp")}
   .photo-slide.slide-girls::before{background-image:url("assets/images/hero-salah-800.webp")}
   .photo-slide.slide-sabak::before{background-image:url("assets/images/hero-sabak-320.webp")}
+  .photo-slide.slide-hifz::before{background-image:url("assets/images/hero-hifz-class-320.webp")}
+  .photo-slide.slide-classroom::before{background-image:url("assets/images/campus-classroom-320.webp")}
   /* The photograph itself is always shown WHOLE (contain, centred):
      full width and full height of the original, so the GRADUATION
      DAY lettering, every raised hand, the smallest girl at the far
@@ -680,12 +682,25 @@
   .campus{background:var(--paper);border-bottom:1px solid var(--line)}
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
   .tile{
-    border-radius:var(--r-card);min-height:236px;position:relative;overflow:hidden;
+    border-radius:var(--r-card);min-height:310px;position:relative;overflow:hidden;
     display:flex;flex-direction:column;justify-content:flex-end;
-    padding:1.5rem;color:#F2EDDC;
+    padding:1.5rem;color:#F2EDDC;isolation:isolate;
   }
-  
-  .tile>*{position:relative}
+  .tile-bg{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    z-index:0;transition:transform .55s var(--ease-soft);
+  }
+  .tile::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  }
+  .tile.t1::after,.tile.t3::after{
+    background:linear-gradient(180deg,rgba(6,56,42,.08) 0%,rgba(6,56,42,.26) 38%,rgba(6,56,42,.82) 70%,rgba(6,56,42,.96) 100%);
+  }
+  .tile.t2::after,.tile.t4::after{
+    background:linear-gradient(180deg,rgba(12,27,54,.08) 0%,rgba(12,27,54,.26) 38%,rgba(12,27,54,.84) 70%,rgba(12,27,54,.96) 100%);
+  }
+  .tile:hover .tile-bg{transform:scale(1.05)}
+  .tile>:not(.tile-bg){position:relative;z-index:2}
   .tile.t1{background:var(--green)}
   .tile.t2{background:var(--navy)}
   .tile.t3{background:var(--green-panel)}
@@ -695,9 +710,13 @@
     color:var(--gold-bright);display:flex;align-items:center;gap:.55rem;
   }
   .tile .ph::before{content:"";width:18px;height:1.5px;background:var(--gold-bright)}
-  .tile h3{color:#FFFDF4;font-size:1.32rem;margin:.55rem 0 .35rem}
-  .tile p{font-size:.92rem;color:#CFE0D2;line-height:1.55}
-  .tile.t2 p,.tile.t4 p{color:#C3CFE4}
+  .tile h3{color:#FFFDF4;font-size:1.28rem;line-height:1.22;margin:.55rem 0 .35rem}
+  .tile p{font-size:.9rem;color:#DCE8DE;line-height:1.5;min-height:2.7rem}
+  .tile.t2 p,.tile.t4 p{color:#D0DAEC}
+  .tile.t1 .tile-bg{object-position:center 26%}
+  .tile.t2 .tile-bg{object-position:center 28%}
+  .tile.t3 .tile-bg{object-position:center 24%}
+  .tile.t4 .tile-bg{object-position:center 28%}
   .testimonial{
     margin-top:1.4rem;background:var(--cream);border:1px solid var(--line);
     border-radius:var(--r-panel);padding:clamp(2.2rem,4.5vw,3.2rem);text-align:center;
@@ -1020,7 +1039,8 @@
     .card,.step,.astep{padding:1.6rem 1.4rem}
     .card .ic{width:50px;height:50px;margin-bottom:1.1rem}
     .astep .n{margin-bottom:1.1rem}
-    .tile{min-height:196px;padding:1.35rem}
+    .tile{min-height:260px;padding:1.35rem}
+    .tile p{min-height:0}
     .testimonial{margin-top:1rem;padding:2rem 1.4rem}
     .testimonial-actions{gap:.7rem}
     .testimonial-actions .btn{flex:1 1 100%;min-height:52px}
@@ -1174,6 +1194,18 @@
     .photo-slide.slide-girls.is-leaving img{
       animation:photoDriftGirls 7.6s ease-in-out both;
     }
+    .photo-slide.slide-hifz img{transform-origin:50% 42%;object-position:center center}
+    @keyframes photoDriftHifz{from{transform:translate3d(0,.6%,0) scale(.97)}to{transform:translate3d(0,0,0) scale(1)}}
+    .photo-slide.slide-hifz.is-active img,
+    .photo-slide.slide-hifz.is-leaving img{
+      animation:photoDriftHifz 7.6s ease-in-out both;
+    }
+    .photo-slide.slide-classroom img{transform-origin:55% 42%;object-position:center center}
+    @keyframes photoDriftClassroom{from{transform:translate3d(.6%,.5%,0) scale(.97)}to{transform:translate3d(0,0,0) scale(1)}}
+    .photo-slide.slide-classroom.is-active img,
+    .photo-slide.slide-classroom.is-leaving img{
+      animation:photoDriftClassroom 7.6s ease-in-out both;
+    }
     /* drift pauses while the photo is scrolled out of view */
     .photo-frame.is-offscreen img{animation-play-state:paused}
     .enquiry{animation:heroSettle 1s var(--ease-out) .7s both}
@@ -1274,10 +1306,10 @@
       .ladder,.principal-photo,.principal .wrap > div:last-child,
       .split > div:first-child,.footer-grid > div){
       opacity:1;transform:none;transition:none}
-    .btn,.card,.step,.astep,.tile,.ladder,.visit-card,.class-chips span,
+    .btn,.card,.step,.astep,.tile,.tile-bg,.ladder,.visit-card,.class-chips span,
     .principal-photo img,nav.main,summary .plus,
     header.site{transition:none}
-    .btn:hover,.card:hover,.step:hover,.astep:hover,.tile:hover,
+    .btn:hover,.card:hover,.step:hover,.astep:hover,.tile:hover,.tile:hover .tile-bg,
     .ladder:hover,.visit-card:hover,.class-chips span:hover,
     .card:hover .ic,
     .principal-photo:hover img,.menu-btn:active{transform:none}
@@ -1351,12 +1383,26 @@
                  loading="lazy" alt="Teachers and guests seated at the Sabak Giving Programme of Tanzimul Ummah International Tahfiz Academy (TUITA), Uttara, Dhaka" />
             <span class="photo-caption">Sabak Giving Programme</span>
           </span>
+          <span class="photo-slide slide-hifz" aria-hidden="true">
+            <img src="assets/images/hero-hifz-class-800.webp"
+                 width="808" height="455" fetchpriority="low" decoding="async"
+                 loading="lazy" alt="Students of Tanzimul Ummah International Tahfiz Academy (TUITA), Uttara Sector 7, reciting the Holy Qur'an in rows before their Hifz teacher" />
+            <span class="photo-caption">Hifz-ul-Quran Class</span>
+          </span>
+          <span class="photo-slide slide-classroom" aria-hidden="true">
+            <img src="assets/images/campus-classroom-800.webp"
+                 width="805" height="450" fetchpriority="low" decoding="async"
+                 loading="lazy" alt="English-medium classroom at Tanzimul Ummah International Tahfiz Academy (TUITA), Uttara Sector 7, Dhaka, with teacher writing phonics on the whiteboard" />
+            <span class="photo-caption">English-Medium Classroom</span>
+          </span>
         </span>
       </span>
       <span class="photo-dots">
         <button type="button" class="is-active" aria-label="Show Graduation Day photo" aria-current="true"></button>
         <button type="button" aria-label="Show students with gifts photo" aria-current="false"></button>
         <button type="button" aria-label="Show Sabak Giving Programme photo" aria-current="false"></button>
+        <button type="button" aria-label="Show Hifz-ul-Quran Class photo" aria-current="false"></button>
+        <button type="button" aria-label="Show English-Medium Classroom photo" aria-current="false"></button>
       </span>
     </span>
   </figure>
@@ -1563,13 +1609,33 @@
     <div class="section-head center">
       <span class="eyebrow">Campus Life</span>
       <h2>Days filled with Qur&rsquo;an, learning <em>and joy</em></h2>
-      <p>Qur&rsquo;an recitation, classroom learning, play and celebration — the rhythm of a TUITA school day in Uttara.</p>
+      <p>Hifz, English-medium classes, Salah and milestones — the rhythm of life at TUITA in Uttara.</p>
     </div>
     <div class="gallery">
-      <div class="tile t1"><span class="ph">Daily Practice</span><h3>Qur&rsquo;an Recitation</h3><p>Recitation and Hifz lessons at the heart of every day.</p></div>
-      <div class="tile t2"><span class="ph">In the Classroom</span><h3>Classroom Learning</h3><p>English-medium Cambridge academics.</p></div>
-      <div class="tile t3"><span class="ph">Early Years</span><h3>Play-Based Learning</h3><p>Joyful foundations in the early years.</p></div>
-      <div class="tile t4"><span class="ph">Milestones</span><h3>Graduation &amp; Recognition</h3><p>Graduation ceremonies and student recognition.</p></div>
+      <div class="tile t1">
+        <img class="tile-bg" src="assets/images/hero-hifz-class-800.webp" width="808" height="455" loading="lazy" decoding="async" alt="Hifz-ul-Quran class at Tanzimul Ummah International Tahfiz Academy (TUITA), Uttara Sector 7" />
+        <span class="ph">Daily Practice</span>
+        <h3>Hifz &amp; Sabak</h3>
+        <p>Daily Qur&rsquo;an recitation, Hifz lessons and Sabak guidance.</p>
+      </div>
+      <div class="tile t2">
+        <img class="tile-bg" src="assets/images/campus-classroom-800.webp" width="805" height="450" loading="lazy" decoding="async" alt="English-medium classroom learning at Tanzimul Ummah International Tahfiz Academy (TUITA), Uttara, Dhaka" />
+        <span class="ph">Academics</span>
+        <h3>English Classroom</h3>
+        <p>Cambridge lessons, Arabic and play-based early years.</p>
+      </div>
+      <div class="tile t3">
+        <img class="tile-bg" src="assets/images/hero-salah-800.webp" width="800" height="512" loading="lazy" decoding="async" alt="Salah Excellence Award Ceremony for students at Tanzimul Ummah (TUITA), Uttara Sector 7" />
+        <span class="ph">Tarbiyah</span>
+        <h3>Salah &amp; Character</h3>
+        <p>Building prayer habits, adab and Islamic values.</p>
+      </div>
+      <div class="tile t4">
+        <img class="tile-bg" src="assets/images/hero-graduation-800.webp" width="799" height="481" loading="lazy" decoding="async" alt="Graduation Day celebration at Tanzimul Ummah International Tahfiz Academy (TUITA), Uttara, Dhaka" />
+        <span class="ph">Milestones</span>
+        <h3>Graduation Day</h3>
+        <p>Annual ceremonies and student recognition.</p>
+      </div>
     </div>
 
     <div class="testimonial">
